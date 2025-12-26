@@ -1,93 +1,172 @@
-# Welcome to your Lovable project
+# 🛡️ SugarGuard
 
-## Project info
+**Your AI-Powered Sugar Detection Companion**
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+SugarGuard is an intelligent web application that helps you identify hidden sugars in food products by analyzing ingredient labels using advanced AI technology. Simply scan a product label or paste the ingredients list, and get instant insights about sugar content.
 
-## How can I edit this code?
+## ✨ Features
 
-There are several ways of editing your application.
+- 🔍 **Smart Ingredient Analysis** - AI-powered detection of sugar and sugar aliases
+- 📸 **Image Scanning** - Upload photos of ingredient labels for instant analysis
+- 💬 **AI Chat Assistant** - Get personalized advice about sugar-free living
+- 🎨 **Modern UI** - Beautiful, responsive design with dark mode
+- ⚡ **Real-time Results** - Instant feedback on sugar content
+- 🍬 **Comprehensive Detection** - Identifies 50+ types of sugars and sweeteners
 
-**Use Lovable**
+## 🚀 Getting Started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Prerequisites
 
-Changes made via Lovable will be committed automatically to this repo.
+- Node.js (v16 or higher)
+- npm or yarn
+- OpenAI API key
 
-**Use your preferred IDE**
+### Installation
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. **Clone the repository**
+   ```bash
+   git clone <your-repository-url>
+   cd SugarGuard
+   ```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Follow these steps:
+3. **Set up environment variables**
+   
+   Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and add your OpenAI API key:
+   ```env
+   VITE_OPENAI_API_KEY=sk-your-actual-api-key-here
+   ```
+   
+   Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   
+   The app will be available at `http://localhost:8080`
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🛠️ Tech Stack
 
-# Step 3: Install the necessary dependencies.
-npm i
+- **Frontend Framework**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **UI Components**: shadcn/ui + Radix UI
+- **Styling**: Tailwind CSS
+- **AI Integration**: OpenAI GPT-4o-mini
+- **Routing**: React Router
+- **State Management**: React Hooks
+- **Icons**: Lucide React
 
-# Step 4: Set up your OpenAI API key
-# Copy the .env.example file to .env
-cp .env.example .env
+## 📦 Available Scripts
 
-# Edit the .env file and add your OpenAI API key
-# VITE_OPENAI_API_KEY=your-actual-api-key-here
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-# Step 5: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## 🔒 Security & Privacy
+
+- **Local Storage**: API keys are stored securely in environment variables
+- **No Data Collection**: Your ingredient scans are processed directly through OpenAI's API
+- **Privacy First**: No user data is stored on external servers
+
+## 📱 Usage
+
+### Scanning Ingredients
+
+1. Click the **"Scan Label"** button on the home page
+2. Upload a photo of the ingredient label
+3. Wait for AI analysis (usually 2-3 seconds)
+4. Review the results showing detected sugars
+
+### Text Analysis
+
+1. Copy the ingredients list from a product
+2. Paste it into the text input field
+3. Click **"Analyze"**
+4. Get instant feedback on sugar content
+
+### AI Chat
+
+1. Navigate to the **Chat** tab
+2. Ask questions about sugar-free living, recipes, or nutrition
+3. Get personalized advice from the AI assistant
+
+## 🎯 Sugar Detection
+
+SugarGuard can identify various types of sugars including:
+
+- **Direct Sugars**: sugar, sucrose, glucose, fructose, dextrose, maltose, lactose
+- **Syrups**: corn syrup, HFCS, maple syrup, agave syrup, rice syrup
+- **Natural Sugars**: honey, molasses, fruit juice concentrate, date sugar
+- **Sugar Alcohols**: maltitol, sorbitol, xylitol, erythritol
+- **Hidden Sugars**: barley malt, cane juice, invert sugar, caramel
+
+## 🌐 Deployment
+
+### Build for Production
+
+```bash
+npm run build
 ```
 
-## Configuration
+The optimized files will be in the `dist` directory.
 
-This project requires an OpenAI API key to function. The API key should be stored in a `.env` file in the root directory.
+### Environment Variables for Production
 
-1. Copy `.env.example` to `.env`
-2. Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
-3. Replace the placeholder in `.env` with your actual API key:
-   ```
-   VITE_OPENAI_API_KEY=sk-your-actual-key-here
-   ```
+Make sure to set the following environment variable in your hosting platform:
 
-**Note:** The `.env` file is gitignored to keep your API key secure.
+```
+VITE_OPENAI_API_KEY=your-production-api-key
+```
 
-**Edit a file directly in GitHub**
+### Recommended Hosting Platforms
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- Vercel
+- Netlify
+- GitHub Pages
+- AWS Amplify
 
-**Use GitHub Codespaces**
+## 🤝 Contributing
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-## What technologies are used for this project?
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-This project is built with:
+## 📄 License
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+This project is open source and available under the [MIT License](LICENSE).
 
-## How can I deploy this project?
+## 👨‍💻 Developer
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+**Jaydeep Nitin Gedam**
 
-## Can I connect a custom domain to my Lovable project?
+- GitHub: [@JaydeepGedam](https://github.com/JaydeepGedam)
+- Project Link: [SugarGuard](https://github.com/JaydeepGedam/SugarGuard)
 
-Yes, you can!
+## 🙏 Acknowledgments
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- OpenAI for providing the GPT API
+- shadcn/ui for the beautiful component library
+- The React and Vite communities
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 📞 Support
+
+If you encounter any issues or have questions, please open an issue on GitHub.
+
+---
+
+**Made with ❤️ by Jaydeep Nitin Gedam**
