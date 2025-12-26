@@ -1,5 +1,4 @@
 import { Shield, Menu } from 'lucide-react';
-import { SettingsModal } from '../SettingsModal';
 import { NavLink } from '@/components/NavLink';
 import { Button } from '@/components/ui/button';
 import {
@@ -49,8 +48,7 @@ export function Header({ onApiKeyChange }: HeaderProps) {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
-            <SettingsModal onApiKeyChange={onApiKeyChange} />
-            
+
             {/* Mobile menu */}
             <Sheet>
               <SheetTrigger asChild>

@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MainLayout } from '@/components/layout';
 import { ScanButton } from '@/components/ScanButton';
 import { TextInput } from '@/components/TextInput';
 import { LoadingState } from '@/components/LoadingState';
 import { ResultDisplay } from '@/components/ResultDisplay';
-import { ApiKeyPrompt } from '@/components/ApiKeyPrompt';
 import { analyzeIngredients, getApiKey, type AnalysisResult } from '@/lib/openai';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
@@ -15,16 +14,7 @@ type AppState = 'idle' | 'loading' | 'result';
 const Index = () => {
   const [state, setState] = useState<AppState>('idle');
   const [result, setResult] = useState<AnalysisResult | null>(null);
-  const [hasApiKey, setHasApiKey] = useState(false);
   const { toast } = useToast();
-
-  useEffect(() => {
-    setHasApiKey(!!getApiKey());
-  }, []);
-
-  const handleApiKeyChange = () => {
-    setHasApiKey(!!getApiKey());
-  };
 
   const handleAnalyze = async (input: string | { type: 'image'; base64: string }) => {
     const apiKey = getApiKey();
@@ -75,42 +65,36 @@ const Index = () => {
   ];
 
   return (
-    <MainLayout onApiKeyChange={handleApiKeyChange}>
+    <MainLayout>
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
         {/* Left Column - Scanner */}
         <div className="order-2 lg:order-1">
           {state === 'loading' && <LoadingState />}
-          
+
           {state === 'result' && result && (
             <ResultDisplay result={result} onReset={handleReset} />
           )}
 
           {state === 'idle' && (
-            <>
-              {!hasApiKey ? (
-                <ApiKeyPrompt />
-              ) : (
-                <div className="space-y-6">
-                  <ScanButton
-                    onImageSelect={handleImageSelect}
-                    disabled={state !== 'idle'}
-                  />
+            <div className="space-y-6">
+              <ScanButton
+                onImageSelect={handleImageSelect}
+                disabled={state !== 'idle'}
+              />
 
-                  <div className="flex items-center gap-4">
-                    <Separator className="flex-1 bg-border/50" />
-                    <span className="text-xs text-muted-foreground uppercase tracking-wider">
-                      or paste text
-                    </span>
-                    <Separator className="flex-1 bg-border/50" />
-                  </div>
+              <div className="flex items-center gap-4">
+                <Separator className="flex-1 bg-border/50" />
+                <span className="text-xs text-muted-foreground uppercase tracking-wider">
+                  or paste text
+                </span>
+                <Separator className="flex-1 bg-border/50" />
+              </div>
 
-                  <TextInput
-                    onSubmit={handleTextSubmit}
-                    disabled={state !== 'idle'}
-                  />
-                </div>
-              )}
-            </>
+              <TextInput
+                onSubmit={handleTextSubmit}
+                disabled={state !== 'idle'}
+              />
+            </div>
           )}
         </div>
 
@@ -131,9 +115,8 @@ const Index = () => {
             {features.map((feature, i) => (
               <div
                 key={i}
-                className={`flex items-center gap-4 p-4 rounded-2xl bg-card shadow-soft border border-border/50 transition-all hover:shadow-primary/10 ${
-                  i === 0 ? 'ring-2 ring-primary/20' : 'opacity-60'
-                }`}
+                className={`flex items-center gap-4 p-4 rounded-2xl bg-card shadow-soft border border-border/50 transition-all hover:shadow-primary/10 ${i === 0 ? 'ring-2 ring-primary/20' : 'opacity-60'
+                  }`}
               >
                 <div className={`p-3 rounded-xl ${i === 0 ? 'gradient-primary' : 'bg-muted'}`}>
                   <feature.icon className={`h-5 w-5 ${i === 0 ? 'text-primary-foreground' : 'text-muted-foreground'}`} />

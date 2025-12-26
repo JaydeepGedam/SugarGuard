@@ -84,13 +84,5 @@ export async function analyzeIngredients(
 }
 
 export function getApiKey(): string | null {
-  return localStorage.getItem('sugarguard_openai_key');
-}
-
-export function setApiKey(key: string): void {
-  localStorage.setItem('sugarguard_openai_key', key);
-}
-
-export function removeApiKey(): void {
-  localStorage.removeItem('sugarguard_openai_key');
+  return import.meta.env.VITE_OPENAI_API_KEY || null;
 }

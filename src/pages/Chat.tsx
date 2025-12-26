@@ -34,13 +34,8 @@ const Chat = () => {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [hasApiKey, setHasApiKey] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
-
-  useEffect(() => {
-    setHasApiKey(!!getApiKey());
-  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -120,90 +115,75 @@ const Chat = () => {
   };
 
   return (
-    <MainLayout onApiKeyChange={() => setHasApiKey(!!getApiKey())}>
+    <MainLayout>
       <div className="max-w-3xl mx-auto h-[calc(100vh-12rem)] lg:h-[calc(100vh-10rem)] flex flex-col">
         <div className="text-center mb-4">
           <h1 className="text-2xl lg:text-3xl font-bold text-foreground">SugarGuard Chat</h1>
           <p className="text-muted-foreground text-sm">Ask anything about sugar-free living</p>
         </div>
 
-        {!hasApiKey ? (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center space-y-3 p-6 rounded-2xl bg-card shadow-soft">
-              <Bot className="h-12 w-12 text-muted-foreground mx-auto" />
-              <h3 className="text-lg font-semibold">API Key Required</h3>
-              <p className="text-sm text-muted-foreground max-w-xs">
-                Please add your OpenAI API key in settings to use the chat feature.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <>
-            {/* Messages */}
-            <ScrollArea className="flex-1 pr-4" ref={scrollRef}>
-              <div className="space-y-4 pb-4">
-                {messages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : ''}`}
-                  >
-                    {message.role === 'assistant' && (
-                      <div className="flex-shrink-0 w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
-                        <Bot className="h-4 w-4 text-primary-foreground" />
-                      </div>
-                    )}
-                    <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                        message.role === 'user'
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-card shadow-soft border border-border/50'
-                      }`}
-                    >
-                      <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                    </div>
-                    {message.role === 'user' && (
-                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center">
-                        <User className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    )}
+        {/* Messages */}
+        <ScrollArea className="flex-1 pr-4" ref={scrollRef}>
+          <div className="space-y-4 pb-4">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : ''}`}
+              >
+                {message.role === 'assistant' && (
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
+                    <Bot className="h-4 w-4 text-primary-foreground" />
                   </div>
-                ))}
-                {isLoading && (
-                  <div className="flex gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
-                      <Bot className="h-4 w-4 text-primary-foreground" />
-                    </div>
-                    <div className="bg-card shadow-soft border border-border/50 rounded-2xl px-4 py-3">
-                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                    </div>
+                )}
+                <div
+                  className={`max-w-[80%] rounded-2xl px-4 py-3 ${message.role === 'user'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-card shadow-soft border border-border/50'
+                    }`}
+                >
+                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                </div>
+                {message.role === 'user' && (
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                    <User className="h-4 w-4 text-muted-foreground" />
                   </div>
                 )}
               </div>
-            </ScrollArea>
-
-            {/* Input */}
-            <div className="pt-4 border-t border-border/50">
-              <div className="flex gap-2">
-                <Textarea
-                  placeholder="Ask about sugar-free diet, recipes, or tips..."
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  disabled={isLoading}
-                  className="min-h-[48px] max-h-32 resize-none bg-card border-border/50 focus:border-primary rounded-xl"
-                  rows={1}
-                />
-                <Button
-                  onClick={sendMessage}
-                  disabled={isLoading || !input.trim()}
-                  className="h-12 w-12 rounded-xl gradient-primary shadow-primary"
-                >
-                  <Send className="h-5 w-5" />
-                </Button>
+            ))}
+            {isLoading && (
+              <div className="flex gap-3">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full gradient-primary flex items-center justify-center">
+                  <Bot className="h-4 w-4 text-primary-foreground" />
+                </div>
+                <div className="bg-card shadow-soft border border-border/50 rounded-2xl px-4 py-3">
+                  <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                </div>
               </div>
-            </div>
-          </>
-        )}
+            )}
+          </div>
+        </ScrollArea>
+
+        {/* Input */}
+        <div className="pt-4 border-t border-border/50">
+          <div className="flex gap-2">
+            <Textarea
+              placeholder="Ask about sugar-free diet, recipes, or tips..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              disabled={isLoading}
+              className="min-h-[48px] max-h-32 resize-none bg-card border-border/50 focus:border-primary rounded-xl"
+              rows={1}
+            />
+            <Button
+              onClick={sendMessage}
+              disabled={isLoading || !input.trim()}
+              className="h-12 w-12 rounded-xl gradient-primary shadow-primary"
+            >
+              <Send className="h-5 w-5" />
+            </Button>
+          </div>
+        </div>
       </div>
     </MainLayout>
   );
