@@ -155,7 +155,7 @@ This project is open source and available under the [MIT License](LICENSE).
 **Jaydeep Nitin Gedam**
 
 - GitHub: [@JaydeepGedam](https://github.com/JaydeepGedam)
-- Project Link: [SugarGuard](https://github.com/JaydeepGedam/SugarGuard)
+- Live Demo: [SugarGuard](https://sugarguards.onrender.com/)
 
 ## 🙏 Acknowledgments
 
